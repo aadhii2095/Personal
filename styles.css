@@ -17,7 +17,7 @@
             margin: 0;
             background: var(--paper);
             color: var(--ink);
-            font-family: Inter, Arial, sans-serif;
+            font-family: Cinzel, serif;
         }
 
         a {
@@ -47,7 +47,7 @@
         }
 
         .serif {
-            font-family: "Italiana", Didot, serif;
+            font-family: "Cinzel", serif;
             font-weight: 400;
             letter-spacing: -.035em;
         }
@@ -100,6 +100,7 @@
         }
 
         .brand {
+            font-family: "Inter", sans-serif;
             font-size: 16px;
             font-weight: 500;
             letter-spacing: .22em;
@@ -199,7 +200,7 @@
         }
 
         .hero h1 {
-            font-size: clamp(76px, 10vw, 150px);
+            font-size: clamp(42px, 8vw, 120px);
             line-height: .8;
             margin: 30px 0 34px;
         }
@@ -419,7 +420,7 @@
         }
 
         .footer .tagline {
-            font-family: "Italiana", serif;
+            font-family: "Cinzel", serif;
             font-size: 21px;
             line-height: 1.2;
         }
@@ -567,12 +568,12 @@
 
         .footer-columns {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 40px;
             padding: 65px 0 90px;
         }
 
-        .footer-columns button {
+        .footer-columns button, .footer-columns .footer-social {
             display: block;
             border: 0;
             padding: 0;
@@ -585,6 +586,7 @@
             text-align: left;
         }
 
+        .footer-address { margin: 0; color: #aaa7a2; font-style: normal; font-size: 12px; line-height: 1.8; }
         @media (max-width:760px) {
             .footer-heading {
                 display: block;
@@ -616,3 +618,43 @@
 .product-card h3 { margin: 14px 0 0; font-size: 14px; font-weight: 400; }
 @media (max-width: 760px) { .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; } }
 @media (max-width: 440px) { .product-grid { grid-template-columns: 1fr; } }
+/* Consistent, matted gallery frames and visible subjects */
+.collection-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.collection-card:nth-child(2) { margin-top: 0; }
+.collection-card img, .collection-card:nth-child(2) img, .product-card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; background: #f8f5f0; padding: 10px; border: 1px solid #b8b0a6; box-sizing: border-box; }
+.hero > img, .campaign > img { object-position: center top; }
+@media (max-width: 760px) { .collection-grid { grid-template-columns: 1fr; gap: 50px; } }
+.product-card img { aspect-ratio: 4 / 3; }
+.campaign > img { object-position: center 22%; }
+.campaign-copy h2 { max-width: 44%; font-size: clamp(32px, 4vw, 58px); line-height: 1; }
+@media (max-width: 760px) { .campaign-copy h2 { max-width: 55%; font-size: clamp(27px, 5.5vw, 40px); } }
+.campaign-copy { width: 50%; }
+.campaign-copy h2 { max-width: 100%; }
+@media (max-width: 760px) { .campaign-copy { width: 65%; } .campaign-copy h2 { max-width: 100%; } }
+/* Women's collection image crops and responsive layout */
+#women-products .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.women-photo { width: 100%; aspect-ratio: 4 / 3; box-sizing: border-box; padding: 10px; display: grid; place-items: center; background: #f8f5f0; border: 1px solid #d8d0c7; }
+
+.women-photo.fusion::before, .women-photo.embroidery::before { background-image: url("women-refined.png"); }
+.women-photo.embroidery::before { background-image: url("women-alternate.png"); }
+.women-photo.fusion:before { background-image: url("women-fusion-pair.png"); }
+.women-photo::before { content: ""; width: 100%; aspect-ratio: 3 / 2; background-image: url("women-sheet.png"); background-size: auto 200%; background-repeat: no-repeat; }
+.women-photo.fusion::before { background-position: 10% top; }
+.women-photo.jeans::before { background-position: 90% top; }
+.women-photo.embroidery::before { background-position: 10% bottom; }
+.women-photo.designer::before { background-position: 90% bottom; }
+@media (max-width: 760px) { #women-products .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 440px) { #women-products .product-grid { grid-template-columns: 1fr; } }
+/* Soft shadows for the matted dress-photo frames */
+.collection-card img, .product-card img, .women-photo { box-shadow: 0 10px 24px rgba(44, 33, 28, .14), 0 2px 6px rgba(44, 33, 28, .06); }
+.product-card .product-description { margin: 8px 0 0; max-width: 38ch; color: #625b55; font-size: 13px; line-height: 1.6; letter-spacing: normal; text-transform: none; font-family: "Raleway", sans-serif; font-size: 14px; }
+.collection-card:first-child img { object-fit: cover; object-position: center top; }
+.service-item details { min-width: 0; }
+.service-item summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; list-style: none; }
+.service-item summary::-webkit-details-marker { display: none; }
+.service-item summary::after { content: "+"; font-size: 20px; line-height: 1; }
+.service-item details[open] summary::after { content: "−"; }
+.service-item summary h3 { margin: 0; }
+.service-item summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.service-item details p { margin: 12px 0 0; max-width: 50ch; color: #625b55; font-family: sans-serif; font-size: 14px; line-height: 1.6; letter-spacing: normal; text-transform: none; }

@@ -8,7 +8,7 @@ menu.addEventListener('click', () => { const open = mobileNav.classList.toggle('
 mobileNav.addEventListener('click', event => { if (event.target.closest('a')) { mobileNav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); } });
 const notice = document.querySelector('.notice');
 let noticeTrigger;
-document.querySelectorAll('[data-notice]').forEach(button => button.addEventListener('click', () => { noticeTrigger = button; document.querySelector('#notice-title').textContent = button.dataset.notice; notice.hidden = false; notice.querySelector('.close').focus(); }));
+document.querySelectorAll('[data-notice]').forEach(button => button.addEventListener('click', (event) => { event.preventDefault(); notice.querySelector('p').hidden = button.dataset.notice === 'Coming Soon'; noticeTrigger = button; document.querySelector('#notice-title').textContent = button.dataset.notice; notice.hidden = false; notice.querySelector('.close').focus(); }));
 function closeNotice() { notice.hidden = true; if (noticeTrigger) noticeTrigger.focus(); }
 notice.querySelector('.close').addEventListener('click', closeNotice);
 notice.addEventListener('click', event => { if (event.target === notice) closeNotice(); });
